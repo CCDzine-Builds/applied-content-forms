@@ -265,15 +265,15 @@ final class ACF {
 	 * @param  array $array
 	 * @return void
 	 */
-    public function constants( $array = [] ) {
+	public function constants( $array = [] ) {
 
-        foreach ( $array as $name => $value ) {
-            if ( defined( $name ) ) {
+		foreach ( $array as $name => $value ) {
+			if ( defined( $name ) ) {
 				continue;
 			}
-            define( $name, $value );
-        }
-    }
+			define( $name, $value );
+		}
+	}
 
 	/**
 	 * Initialize the class
@@ -301,12 +301,12 @@ final class ACF {
 
 		// Define constants for compatibility.
 		$this->constants( [
-            'ACF'          => true,
+			'ACF'          => true,
 			'ACF_PRO'      => true,
 			'ACF_BASENAME' => $this->basename,
 			'ACF_PATH'     => $this->dir_path,
 			'ACF_VERSION'  => $this->version
-        ] );
+		] );
 
 		// Active theme strings.
 		$theme_path = get_stylesheet_directory();
@@ -1281,16 +1281,16 @@ final class ACF {
 
 		register_post_type( 'acf-field-group', [
 			'labels' => [
-			    'name'               => __( 'Field Groups', 'acf' ),
+				'name'               => __( 'Field Groups', 'acf' ),
 				'singular_name'      => __( 'Field Group', 'acf' ),
-			    'add_new'            => __( 'Add New' , 'acf' ),
-			    'add_new_item'       => __( 'Add New Field Group' , 'acf' ),
-			    'edit_item'          => __( 'Edit Field Group' , 'acf' ),
-			    'new_item'           => __( 'New Field Group' , 'acf' ),
-			    'view_item'          => __( 'View Field Group', 'acf' ),
-			    'search_items'       => __( 'Search Field Groups', 'acf' ),
-			    'not_found'          => __( 'No Field Groups found', 'acf' ),
-			    'not_found_in_trash' => __( 'No Field Groups found in Trash', 'acf' ),
+				'add_new'            => __( 'Add New' , 'acf' ),
+				'add_new_item'       => __( 'Add New Field Group' , 'acf' ),
+				'edit_item'          => __( 'Edit Field Group' , 'acf' ),
+				'new_item'           => __( 'New Field Group' , 'acf' ),
+				'view_item'          => __( 'View Field Group', 'acf' ),
+				'search_items'       => __( 'Search Field Groups', 'acf' ),
+				'not_found'          => __( 'No Field Groups found', 'acf' ),
+				'not_found_in_trash' => __( 'No Field Groups found in Trash', 'acf' ),
 			],
 			'public'          => false,
 			'hierarchical'    => true,
@@ -1312,16 +1312,16 @@ final class ACF {
 
 		register_post_type( 'acf-field', [
 			'labels'			=> [
-			    'name'					=> __( 'Fields', 'acf' ),
+				'name'					=> __( 'Fields', 'acf' ),
 				'singular_name'			=> __( 'Field', 'acf' ),
-			    'add_new'				=> __( 'Add New' , 'acf' ),
-			    'add_new_item'			=> __( 'Add New Field' , 'acf' ),
-			    'edit_item'				=> __( 'Edit Field' , 'acf' ),
-			    'new_item'				=> __( 'New Field' , 'acf' ),
-			    'view_item'				=> __( 'View Field', 'acf' ),
-			    'search_items'			=> __( 'Search Fields', 'acf' ),
-			    'not_found'				=> __( 'No Fields found', 'acf' ),
-			    'not_found_in_trash'	=> __( 'No Fields found in Trash', 'acf' ),
+				'add_new'				=> __( 'Add New' , 'acf' ),
+				'add_new_item'			=> __( 'Add New Field' , 'acf' ),
+				'edit_item'				=> __( 'Edit Field' , 'acf' ),
+				'new_item'				=> __( 'New Field' , 'acf' ),
+				'view_item'				=> __( 'View Field', 'acf' ),
+				'search_items'			=> __( 'Search Fields', 'acf' ),
+				'not_found'				=> __( 'No Fields found', 'acf' ),
+				'not_found_in_trash'	=> __( 'No Fields found in Trash', 'acf' ),
 			],
 			'public'          => false,
 			'hierarchical'    => true,
@@ -1408,18 +1408,18 @@ final class ACF {
 		// Add custom "acf_field_key" arg.
 		if ( $field_key = $wp_query->get( 'acf_field_key' ) ) {
 			$where .= $wpdb->prepare(" AND {$wpdb->posts}.post_name = %s", $field_key );
-	    }
+		}
 
-	    // Add custom "acf_field_name" arg.
-	    if ( $field_name = $wp_query->get( 'acf_field_name' ) ) {
+		// Add custom "acf_field_name" arg.
+		if ( $field_name = $wp_query->get( 'acf_field_name' ) ) {
 			$where .= $wpdb->prepare(" AND {$wpdb->posts}.post_excerpt = %s", $field_name );
-	    }
+		}
 
-	    // Add custom "acf_group_key" arg.
+		// Add custom "acf_group_key" arg.
 		if ( $group_key = $wp_query->get( 'acf_group_key' ) ) {
 			$where .= $wpdb->prepare(" AND {$wpdb->posts}.post_name = %s", $group_key );
-	    }
-	    return $where;
+		}
+		return $where;
 	}
 
 	/**
