@@ -75,6 +75,7 @@
 .acf-hl {
 	display: flex;
 	gap: 0.5em;
+	flex-wrap: wrap;
 	position: relative;
 	margin: var( --acf--list-horizontal--margin, 0 );
 	padding: var( --acf--list-horizontal--padding, 0 );

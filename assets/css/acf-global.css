@@ -173,6 +173,7 @@
 .acf-hl {
   display: flex;
   gap: 0.5em;
+  flex-wrap: wrap;
   position: relative;
   margin: var(--acf--list-horizontal--margin, 0);
   padding: var(--acf--list-horizontal--padding, 0);
@@ -240,18 +241,12 @@
 }
 
 .acf-soh .acf-soh-target {
-  -webkit-transition: opacity 0.25s 0s ease-in-out, visibility 0s linear 0.25s;
-  -moz-transition: opacity 0.25s 0s ease-in-out, visibility 0s linear 0.25s;
-  -o-transition: opacity 0.25s 0s ease-in-out, visibility 0s linear 0.25s;
   transition: opacity 0.25s 0s ease-in-out, visibility 0s linear 0.25s;
   visibility: hidden;
   opacity: 0;
 }
 
 .acf-soh:hover .acf-soh-target {
-  -webkit-transition-delay: 0s;
-  -moz-transition-delay: 0s;
-  -o-transition-delay: 0s;
   transition-delay: 0s;
   visibility: visible;
   opacity: 1;
@@ -274,9 +269,6 @@
 }
 
 .select2-search-choice-close {
-  -webkit-transition: none;
-  -moz-transition: none;
-  -o-transition: none;
   transition: none;
 }
 
@@ -835,18 +827,12 @@ a.acf-icon.dark.-cancel:hover {
 }
 
 .acf-remove-element {
-  -webkit-transition: all 0.25s ease-out;
-  -moz-transition: all 0.25s ease-out;
-  -o-transition: all 0.25s ease-out;
   transition: all 0.25s ease-out;
   transform: translate(50px, 0);
   opacity: 0;
 }
 
 .acf-fade-up {
-  -webkit-transition: all 0.25s ease-out;
-  -moz-transition: all 0.25s ease-out;
-  -o-transition: all 0.25s ease-out;
   transition: all 0.25s ease-out;
   transform: translate(0, -10px);
   opacity: 0;
@@ -1149,8 +1135,6 @@ html[dir=rtl] #acf-popup .acf-popup-box .title .acf-icon {
 
 .acf-hl[data-cols] > li {
   padding: 0 10px;
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -1258,8 +1242,6 @@ html[dir=rtl] .acf-table > tbody > tr > td.order + td {
 
 .acf-postbox-columns .acf-postbox-main,
 .acf-postbox-columns .acf-postbox-side {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
   padding: 0 12px 12px;
 }
@@ -1367,8 +1349,6 @@ html[dir=rtl] .acf-table > tbody > tr > td.order + td {
 }
 
 .acf-meta-box-wrap .postbox {
-  -webkit-box-sizing: border-box;
-  -moz-box-sizing: border-box;
   box-sizing: border-box;
 }
 
@@ -1436,7 +1416,8 @@ html[dir=rtl] .acf-table > tbody > tr > td.order + td {
 }
 
 #acf-admin-tool-export ul {
-  column-width: 200px;
+  -moz-column-width: 200px;
+       column-width: 200px;
 }
 
 #acf-admin-tool-export .acf-postbox-side .button {
@@ -1777,7 +1758,7 @@ html[dir=rtl] .acf-table > tbody > tr > td.order + td {
   z-index: 159900;
 }
 
-@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (min--moz-device-pixel-ratio: 2), only screen and (-o-min-device-pixel-ratio: 2/1), only screen and (min-device-pixel-ratio: 2), only screen and (min-resolution: 192dpi), only screen and (min-resolution: 2dppx) {
+@media only screen and (min-device-pixel-ratio: 2), only screen and (min-resolution: 192dpi), only screen and (min-resolution: 2dppx) {
   .acf-loading,
   .acf-spinner {
     background-image: url(../images/spinner@2x.gif);
